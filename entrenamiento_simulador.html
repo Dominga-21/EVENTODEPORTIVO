@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNEV Coach & Fit - Simulador de Entrenamiento</title>
+    <style>
+        :root {
+            --bg-dark: #070314;
+            --bg-card: #0e0926;
+            --bg-card-light: #160f38;
+            --neon-blue: #0072ff;
+            --neon-cyan: #00f2fe;
+            --neon-pink: #f857a6;
+            --neon-purple: #7928ca;
+            --neon-green: #39ff14;
+            --neon-red: #ff3b30;
+            --neon-orange: #ff9f0a;
+            --text-color: #ffffff;
+            --text-secondary: #a39bb8;
+            --border-color: rgba(255, 255, 255, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            max-width: 1100px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            color: white;
+            font-weight: 800;
+            font-size: 18px;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(248, 87, 166, 0.4);
+        }
+
+        .header-title h1 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .header-title p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 40px;
+            width: 100%;
+            max-width: 1100px;
+            align-items: start;
+        }
+
+        /* ========================================== */
+        /* PHONE CONTAINER CHASSIS */
+        /* ========================================== */
+        .phone-container {
+            width: 320px;
+            height: 590px;
+            background: #0f0a1c;
+            border: 10px solid #281d3d;
+            border-radius: 36px;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(121, 40, 202, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 16px;
+            background: #281d3d;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            z-index: 100;
+        }
+
+        .phone-screen {
+            flex-grow: 1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: #080412;
+            padding-top: 16px;
+        }
+
+        .phone-status-bar {
+            padding: 6px 16px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .phone-body {
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phone-tab-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 14px;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .phone-tab-content.active {
+            display: flex;
+        }
+
+        /* Phone Footer Menu */
+        .phone-nav-bar {
+            height: 50px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            background: rgba(12, 8, 25, 0.95);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 4px;
+        }
+
+        .phone-nav-item {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 9px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .phone-nav-item.active {
+            color: var(--neon-pink);
+        }
+
+        .phone-nav-item .icon {
+            font-size: 15px;
+        }
+
+        /* Elements inside screens */
+        .app-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            margin-bottom: 10px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 10px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .app-input {
+            width: 100%;
+            background: var(--bg-card-light);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: white;
+            font-size: 12px;
+        }
+
+        .app-input:focus {
+            border-color: var(--neon-pink);
+            outline: none;
+        }
+
+        .app-btn {
+            background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-purple) 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 5px;
+            box-shadow: 0 4px 10px rgba(248, 87, 166, 0.2);
+        }
+
+        .app-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(248, 87, 166, 0.3);
+        }
+
+        .result-box {
+            background: var(--bg-card-light);
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
+            font-size: 11px;
+            display: none;
+        }
+
+        .result-box.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cooper result level badges */
+        .badge-cooper {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 9px;
+            text-transform: uppercase;
+        }
+        .level-exc { background: rgba(57, 255, 20, 0.15); color: var(--neon-green); }
+        .level-good { background: rgba(0, 242, 254, 0.15); color: var(--neon-cyan); }
+        .level-avg { background: rgba(255, 159, 10, 0.15); color: var(--neon-orange); }
+        .level-poor { background: rgba(255, 59, 48, 0.15); color: var(--neon-red); }
+
+        /* Workout active screen */
+        .workout-metric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .workout-metric-card {
+            background: var(--bg-card-light);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .workout-metric-card .val {
+            font-size: 20px;
+            font-weight: 900;
+            color: white;
+            margin-top: 2px;
+        }
+
+        .workout-metric-card .lbl {
+            font-size: 9px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .hr-visualizer {
+            background: #110d29;
+            height: 90px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .hr-pulse-line {
+            width: 100%;
+            height: 100%;
+            stroke: var(--neon-pink);
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: pulseWave 3s infinite linear;
+        }
+
+        @keyframes pulseWave {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Student grid table in app */
+        .student-list-app {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .student-item-app {
+            background: var(--bg-card-light);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        /* ========================================== */
+        /* DESCRIPTION COLUMN */
+        /* ========================================== */
+        .desc-column {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            height: 590px;
+            overflow-y: auto;
+        }
+
+        .desc-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff 40%, var(--neon-pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .desc-p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .use-case-card {
+            background: var(--bg-card-light);
+            border-left: 4px solid var(--neon-pink);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .use-case-card h4 {
+            font-size: 15px;
+            color: white;
+            margin-bottom: 6px;
+        }
+
+        .use-case-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(14, 9, 38, 0.95);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--neon-pink);
+            border-left: 4px solid var(--neon-pink);
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 999;
+            transform: translateX(-120%);
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .toast-notification.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-logo">
+            <div class="logo-badge">C</div>
+            <div class="header-title">
+                <h1>UNEV Coach & Fit</h1>
+                <p>Materia: Tecnología Deportiva • Profesora Catherine Polanco</p>
+            </div>
+        </div>
+        <div style="font-size: 12px; font-weight: 700; color: var(--neon-pink);">
+            Dominga R. & Leandro F.
+        </div>
+    </header>
+
+    <div class="main-grid">
+        
+        <!-- Smartphone Chassis -->
+        <div class="phone-container">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+                
+                <!-- Status Bar -->
+                <div class="phone-status-bar">
+                    <span>UNEV Coach</span>
+                    <span>🔋 92% • LTE</span>
+                </div>
+                
+                <!-- Phone Screen Contents -->
+                <div class="phone-body">
+                    
+                    <!-- SCREEN 1: COOPER TEST CALCULATOR (EDUCACIÓN FÍSICA) -->
+                    <div class="phone-tab-content active" id="tab-cooper">
+                        <div class="app-title">📊 Test de Cooper</div>
+                        
+                        <div class="input-group">
+                            <label>Nombre del Estudiante</label>
+                            <input type="text" class="app-input" id="cooper-name" value="Marcos Valdez">
+                        </div>
+                        
+                        <div class="input-group" style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                            <div>
+                                <label>Género</label>
+                                <select class="app-input" id="cooper-gender">
+                                    <option value="male">Masculino</option>
+                                    <option value="female">Femenino</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Edad (Años)</label>
+                                <input type="number" class="app-input" id="cooper-age" value="20">
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Distancia Recorrida en 12 Min (Metros)</label>
+                            <input type="number" class="app-input" id="cooper-dist" value="2400">
+                        </div>
+                        
+                        <button class="app-btn" id="btn-calc-cooper">Calcular VO2 Máx</button>
+                        
+                        <!-- Calculations results output -->
+                        <div class="result-box" id="cooper-results">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                <strong>Resultado:</strong>
+                                <span class="badge-cooper" id="cooper-badge">Bueno</span>
+                            </div>
+                            <p style="margin-bottom:6px;">VO2 Máx Estimado: <strong style="color:var(--neon-cyan); font-size:13px;" id="cooper-vo2">42.4 ml/kg/min</strong></p>
+                            <p style="color:var(--text-secondary); font-size:10px; line-height:1.4;" id="cooper-advice">Sugerencia: Excelente base aeróbica. Se recomienda entrenamiento de resistencia de baja intensidad para mantener niveles óptimos.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- SCREEN 2: WORKOUT ACTIVE RUN (ENTRENAMIENTO DEPORTIVO) -->
+                    <div class="phone-tab-content" id="tab-entrenar">
+                        <div class="app-title">🏃 Modo Sesión Activa</div>
+                        
+                        <div class="input-group">
+                            <label>Plan de Entrenamiento</label>
+                            <select class="app-input" id="workout-type">
+                                <option value="tempo">5K Tempo (Paso de Umbral)</option>
+                                <option value="intervals">Intervalos VO2 Máx (4x800m)</option>
+                                <option value="recovery">Carrera de Recuperación (30 min)</option>
+                            </select>
+                        </div>
+                        
+                        <button class="app-btn" id="btn-start-workout" style="background:linear-gradient(135deg, var(--neon-green) 0%, var(--neon-blue) 100%); box-shadow: 0 4px 10px rgba(57, 255, 20, 0.2);">
+                            Iniciar Entrenamiento
+                        </button>
+                        
+                        <div style="margin-top:14px; border-top:1px solid rgba(255,255,255,0.05); padding-top:14px; display:none;" id="workout-metrics-panel">
+                            <div class="workout-metric-grid">
+                                <div class="workout-metric-card">
+                                    <div class="lbl">Tiempo</div>
+                                    <div class="val" id="w-time">00:00</div>
+                                </div>
+                                <div class="workout-metric-card">
+                                    <div class="lbl">Ritmo</div>
+                                    <div class="val" id="w-pace">--:--</div>
+                                </div>
+                                <div class="workout-metric-card">
+                                    <div class="lbl">F. Cardíaca</div>
+                                    <div class="val" id="w-hr">-- BPM</div>
+                                </div>
+                                <div class="workout-metric-card">
+                                    <div class="lbl">Est. VO2</div>
+                                    <div class="val" id="w-vo2">--.0</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Telemetry heart rate graph -->
+                            <div class="hr-visualizer">
+                                <svg width="100%" height="100%" viewBox="0 0 300 90" preserveAspectRatio="none">
+                                    <path class="hr-pulse-line" d="M0,45 L40,45 L45,20 L50,70 L55,45 L90,45 L95,45 L100,20 L105,75 L110,45 L150,45 L155,20 L160,70 L165,45 L200,45 L205,45 L210,15 L215,80 L220,45 L260,45 L300,45"/>
+                                </svg>
+                                <span style="position:absolute; top:8px; right:8px; font-size:8px; background:var(--neon-red); padding:1px 4px; border-radius:3px; font-weight:700; animation: blink 1s infinite alternate;">LIVE</span>
+                            </div>
+                            
+                            <p style="font-size:10px; color:var(--neon-green); text-align:center; font-style:italic;" id="coaching-cue">Analizando datos del pulsómetro...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- SCREEN 3: STUDENT GRADES VIEW (VISTA MAESTRO) -->
+                    <div class="phone-tab-content" id="tab-alumnos">
+                        <div class="app-title">👥 Registro Académico</div>
+                        <p style="font-size:10px; color:var(--text-secondary); margin-bottom:10px; text-align:center;">Resultados de Test Físico - Cátedra Educación Física UNEV</p>
+                        
+                        <div class="student-list-app">
+                            <div class="student-item-app">
+                                <div>
+                                    <strong>Leandro Fulcar</strong><br>
+                                    <span style="color:var(--text-secondary); font-size:9px;">Edad: 21 • Cooper: 2,750m</span>
+                                </div>
+                                <div style="text-align:right;">
+                                    <span class="badge-cooper level-exc">49.8 (EXC)</span>
+                                </div>
+                            </div>
+                            <div class="student-item-app">
+                                <div>
+                                    <strong>Dominga Rodríguez</strong><br>
+                                    <span style="color:var(--text-secondary); font-size:9px;">Edad: 20 • Cooper: 2,100m</span>
+                                </div>
+                                <div style="text-align:right;">
+                                    <span class="badge-cooper level-good">35.7 (BUE)</span>
+                                </div>
+                            </div>
+                            <div class="student-item-app">
+                                <div>
+                                    <strong>Marcos Valdez</strong><br>
+                                    <span style="color:var(--text-secondary); font-size:9px;">Edad: 20 • Cooper: 2,400m</span>
+                                </div>
+                                <div style="text-align:right;">
+                                    <span class="badge-cooper level-good" id="student-marcos-badge">42.4 (BUE)</span>
+                                </div>
+                            </div>
+                            <div class="student-item-app">
+                                <div>
+                                    <strong>Sarah Jiménez</strong><br>
+                                    <span style="color:var(--text-secondary); font-size:9px;">Edad: 22 • Cooper: 1,800m</span>
+                                </div>
+                                <div style="text-align:right;">
+                                    <span class="badge-cooper level-avg">29.0 (REG)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Phone Bottom Navigation Bar -->
+                <div class="phone-nav-bar">
+                    <button class="phone-nav-item active" data-tab="tab-cooper">
+                        <span class="icon">📊</span>
+                        <span>Test Cooper</span>
+                    </button>
+                    <button class="phone-nav-item" data-tab="tab-entrenar">
+                        <span class="icon">🏃</span>
+                        <span>Entrenar</span>
+                    </button>
+                    <button class="phone-nav-item" data-tab="tab-alumnos">
+                        <span class="icon">👥</span>
+                        <span>Registro</span>
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Explanation Panel -->
+        <div class="desc-column">
+            <h2 class="desc-title">Uso Académico: TICs en Educación Física y Entrenamiento</h2>
+            
+            <p class="desc-p">
+                La aplicación <strong>UNEV Coach & Fit</strong> es una herramienta digital de doble propósito diseñada para modernizar los métodos pedagógicos y el entrenamiento de atletas del decanato de la UNEV.
+            </p>
+            
+            <div class="use-case-card">
+                <h4>1. Aplicación en Educación Física (Académico)</h4>
+                <p>
+                    <strong>¿Cómo se usa?:</strong> Facilita a los docentes de la UNEV la toma masiva de pruebas de aptitud (como el Test de Cooper). En lugar de calcular a mano el VO2 Máx, el docente ingresa los metros y el sistema calcula la capacidad aeróbica al instante según baremos científicos oficiales.
+                </p>
+            </div>
+
+            <div class="use-case-card" style="border-left-color: var(--neon-cyan);">
+                <h4>2. Aplicación en Entrenamiento Deportivo (Rendimiento)</h4>
+                <p>
+                    <strong>¿Cómo se usa?:</strong> Permite a los atletas (como Dominga y Leandro) realizar entrenamientos basados en ritmos de umbral anaeróbico. El celular emite avisos audibles en vivo indicando si deben acelerar o disminuir para no salirse de su zona cardíaca óptima.
+                </p>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; font-size: 13px; color: var(--text-secondary);">
+                <strong style="color:white; display:block; margin-bottom:6px;">📈 Fórmula Científica del Test de Cooper:</strong>
+                VO2 Máx = (Distancia recorrida en metros - 504.9) / 44.73 <br>
+                El resultado representa la cantidad máxima de oxígeno (en ml) que el organismo puede transportar y consumir por kilogramo de peso en un minuto.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Live Toast Alerts -->
+    <div class="toast-notification" id="toast">
+        <strong id="toast-title">Alerta</strong><br>
+        <span id="toast-desc">Detalle</span>
+    </div>
+
+    <!-- Script Logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Phone Navigation
+            const navItems = document.querySelectorAll(".phone-nav-item");
+            const tabContents = document.querySelectorAll(".phone-tab-content");
+
+            navItems.forEach(item => {
+                item.addEventListener("click", () => {
+                    const targetId = item.getAttribute("data-tab");
+                    
+                    navItems.forEach(n => n.classList.remove("active"));
+                    item.classList.add("active");
+
+                    tabContents.forEach(t => {
+                        t.classList.remove("active");
+                        if (t.id === targetId) t.classList.add("active");
+                    });
+                });
+            });
+
+            // 2. Cooper Calculator
+            const btnCalcCooper = document.getElementById("btn-calc-cooper");
+            btnCalcCooper.addEventListener("click", () => {
+                const name = document.getElementById("cooper-name").value;
+                const gender = document.getElementById("cooper-gender").value;
+                const age = parseInt(document.getElementById("cooper-age").value) || 20;
+                const dist = parseFloat(document.getElementById("cooper-dist").value) || 2400;
+
+                // Calculate VO2 max formula: (meters - 504.9) / 44.73
+                const vo2 = (dist - 504.9) / 44.73;
+                const vo2Rounded = vo2.toFixed(1);
+
+                // Determine physical level (approximation for young adults age 20-29)
+                let level = "Excelente";
+                let badgeClass = "level-exc";
+                let advice = "";
+
+                if (gender === "male") {
+                    if (dist >= 2800) { level = "Excelente"; badgeClass = "level-exc"; advice = "Sugerencia: Apto para entrenamiento de alta competencia o maratón."; }
+                    else if (dist >= 2400) { level = "Bueno"; badgeClass = "level-good"; advice = "Sugerencia: Excelente capacidad aeróbica. Apto para el maratón UNEV 10K."; }
+                    else if (dist >= 2000) { level = "Regular"; badgeClass = "level-avg"; advice = "Sugerencia: Condición física media. Incrementar volumen semanal de trote."; }
+                    else { level = "Malo"; badgeClass = "level-poor"; advice = "Sugerencia: Sedentarismo. Iniciar caminata y acondicionamiento básico."; }
+                } else {
+                    if (dist >= 2700) { level = "Excelente"; badgeClass = "level-exc"; advice = "Sugerencia: Apto para alta competencia. Nivel aeróbico sobresaliente."; }
+                    else if (dist >= 2200) { level = "Bueno"; badgeClass = "level-good"; advice = "Sugerencia: Nivel óptimo. Preparado para completar los 10K UNEV."; }
+                    else if (dist >= 1800) { level = "Regular"; badgeClass = "level-avg"; advice = "Sugerencia: Nivel promedio. Añadir fartleks cortos para mejorar."; }
+                    else { level = "Malo"; badgeClass = "level-poor"; advice = "Sugerencia: Inactividad. Requiere fortalecimiento y trote regenerativo."; }
+                }
+
+                // Write results to UI
+                document.getElementById("cooper-vo2").innerText = `${vo2Rounded} ml/kg/min`;
+                const badge = document.getElementById("cooper-badge");
+                badge.innerText = level;
+                badge.className = `badge-cooper ${badgeClass}`;
+                document.getElementById("cooper-advice").innerText = advice;
+                document.getElementById("cooper-results").classList.add("active");
+
+                // Update Marcos Valdez in academic registry tab
+                if (name.toLowerCase().includes("marcos")) {
+                    const studentBadge = document.getElementById("student-marcos-badge");
+                    if (studentBadge) {
+                        studentBadge.innerText = `${vo2Rounded} (${level.substring(0,3).toUpperCase()})`;
+                        studentBadge.className = `badge-cooper ${badgeClass}`;
+                    }
+                }
+
+                showToast("Test Calculado", `Se estimó el VO2 Máx de ${name} con éxito.`);
+            });
+
+            // 3. Workout Simulator
+            const btnStartWorkout = document.getElementById("btn-start-workout");
+            const metricsPanel = document.getElementById("workout-metrics-panel");
+            let workoutInterval = null;
+            let isRunning = false;
+            let seconds = 0;
+
+            btnStartWorkout.addEventListener("click", () => {
+                if (isRunning) {
+                    // Stop Workout
+                    clearInterval(workoutInterval);
+                    isRunning = false;
+                    btnStartWorkout.innerText = "Iniciar Entrenamiento";
+                    btnStartWorkout.style.background = "linear-gradient(135deg, var(--neon-green) 0%, var(--neon-blue) 100%)";
+                    showToast("Sesión Pausada", "Entrenamiento guardado en el historial.");
+                } else {
+                    // Start Workout
+                    isRunning = true;
+                    metricsPanel.style.display = "block";
+                    btnStartWorkout.innerText = "Pausar Sesión";
+                    btnStartWorkout.style.background = "linear-gradient(135deg, var(--neon-red) 0%, var(--neon-orange) 100%)";
+                    showToast("Entrenamiento Iniciado", "Registrando datos fisiológicos en vivo.");
+                    
+                    const wType = document.getElementById("workout-type").value;
+                    let targetPace = "4:30";
+                    let hrBase = 145;
+
+                    if (wType === "intervals") { targetPace = "3:50"; hrBase = 175; }
+                    else if (wType === "recovery") { targetPace = "5:45"; hrBase = 120; }
+
+                    document.getElementById("w-pace").innerText = `${targetPace} /km`;
+                    
+                    workoutInterval = setInterval(() => {
+                        seconds++;
+                        // Format MM:SS
+                        const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+                        const s = (seconds % 60).toString().padStart(2, '0');
+                        document.getElementById("w-time").innerText = `${m}:${s}`;
+
+                        // Simulate small fluctuations in HR and VO2
+                        const currentHR = hrBase + Math.floor(Math.sin(seconds * 0.1) * 4);
+                        const currentVO2 = (42.4 + Math.sin(seconds * 0.05) * 0.6).toFixed(1);
+
+                        document.getElementById("w-hr").innerText = `${currentHR} BPM`;
+                        document.getElementById("w-vo2").innerText = `${currentVO2}`;
+
+                        // Simulated audio cues (text representation)
+                        const cueEl = document.getElementById("coaching-cue");
+                        if (seconds === 5) {
+                            cueEl.innerText = "Coaching: ¡Buen ritmo! Entrando a la zona aeróbica.";
+                            cueEl.style.color = "var(--neon-cyan)";
+                            playAudioBeep(600);
+                        } else if (seconds === 15) {
+                            cueEl.innerText = "Coaching: Ritmo de umbral óptimo. Mantén la zancada.";
+                            cueEl.style.color = "var(--neon-green)";
+                            playAudioBeep(800);
+                        }
+                    }, 1000);
+                }
+            });
+
+            // 4. Toast notification helper
+            function showToast(title, desc) {
+                const toast = document.getElementById("toast");
+                document.getElementById("toast-title").innerText = title;
+                document.getElementById("toast-desc").innerText = desc;
+                toast.classList.add("active");
+
+                setTimeout(() => {
+                    toast.classList.remove("active");
+                }, 3000);
+            }
+
+            // 5. Sound synthesis beep helper
+            function playAudioBeep(frequency) {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(frequency, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.05, ctx.currentTime);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.15);
+                } catch(e) {
+                    console.log("Audio synthesis blocked by browser autoplay rules.");
+                }
+            }
+        });
+    </script>
+</body>
+</html>

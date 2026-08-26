@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lienzo Canvas de Gestión Estratégica - UNEV Smart Run 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-primary: #060913;
+            --bg-secondary: #0b132b;
+            --bg-card: rgba(15, 23, 42, 0.65);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --unev-blue: #0F2C59;
+            --unev-blue-light: #1E4E8C;
+            --neon-cyan: #00F2FE;
+            --neon-green: #39FF14;
+            --neon-orange: #FF9F0A;
+            --neon-red: #FF3B30;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            max-width: 1000px;
+        }
+
+        header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFF 0%, var(--neon-cyan) 50%, var(--unev-blue-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        /* Canvas Grid Layout */
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(2, 280px) 180px;
+            gap: 15px;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .canvas-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .canvas-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--unev-blue-light);
+            transition: all 0.3s ease;
+        }
+
+        .canvas-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 242, 254, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.1);
+        }
+
+        .canvas-card:hover::before {
+            background: var(--neon-cyan);
+            box-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        /* Span alignments for standard canvas shape */
+        .span-2-rows {
+            grid-row: span 2;
+        }
+
+        .span-2.5-cols {
+            grid-column: span 2.5;
+        }
+        
+        .span-3-cols {
+            grid-column: span 3;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            font-size: 20px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--neon-cyan);
+        }
+
+        .card-content {
+            font-size: 13px;
+            color: var(--text-secondary);
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .card-content ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .card-content li {
+            padding-left: 12px;
+            position: relative;
+            line-height: 1.4;
+        }
+
+        .card-content li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--neon-cyan);
+            font-weight: bold;
+        }
+
+        .card-content strong {
+            color: var(--text-primary);
+        }
+
+        /* Detail Modal Popup on click */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--bg-secondary);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.15);
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: white;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .modal-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Footer Link back */
+        .back-link {
+            margin-top: 30px;
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            text-shadow: 0 0 8px var(--neon-cyan);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span style="font-size: 12px; font-weight: 700; color: var(--neon-green); letter-spacing: 2px; text-transform: uppercase;">
+            Lienzo Canvas de Gestión Estratégica
+        </span>
+        <h1>Gran Maratón Deportivo Inteligente UNEV 2026</h1>
+        <p>Modelo Canvas para la Planificación y Defensa del Evento Deportivo y Tecnológico en Santo Domingo</p>
+    </header>
+
+    <div class="canvas-grid">
+        
+        <!-- 1. ASOCIACIONES CLAVE (Key Partners) -->
+        <div class="canvas-card span-2-rows" style="grid-column: 1;">
+            <div class="card-header">
+                <span class="card-icon">🤝</span>
+                <h3 class="card-title">Socios Clave</h3>
+            </div>
+            <div class="card-content">
+                <ul>
+                    <li><strong>UNEV:</strong> Decanato de Humanidades y Rectoría.</li>
+                    <li><strong>DIGESETT:</strong> Cierre de tránsito y vialidad.</li>
+                    <li><strong>Policía Nacional:</strong> Seguridad ciudadana.</li>
+                    <li><strong>Cruz Roja Dominicana:</strong> Ambulancias y soporte médico.</li>
+                    <li><strong>Marcas Deportivas:</strong> Patrocinio de camisetas.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 2. ACTIVIDADES CLAVE (Key Activities) -->
+        <div class="canvas-card" style="grid-column: 2; grid-row: 1;">
+            <div class="card-header">
+                <span class="card-icon">⚡</span>
+                <h3 class="card-title">Actividades Clave</h3>
+            </div>
+            <div class="card-content">
+                <ul>
+                    <li><strong>Cronometraje RFID:</strong> Control de tiempos netos.</li>
+                    <li><strong>Seguridad por Drones:</strong> Patrullaje térmico costero.</li>
+                    <li><strong>Gestión de Puntos de Agua:</strong> Hidratación.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 3. RECURSOS CLAVE (Key Resources) -->
+        <div class="canvas-card" style="grid-column: 2; grid-row: 2;">
+            <div class="card-header">
+                <span class="card-icon">🔧</span>
+                <h3 class="card-title">Recursos Clave</h3>
+            </div>
+            <div class="card-content">
+                <ul>
+                    <li><strong>App UNEV Run:</strong> Botón SOS y GPS en vivo.</li>
+                    <li><strong>Voluntarios UNEV (120):</strong> Soporte logístico.</li>
+                    <li><strong>Hardware RFID:</strong> Lectores y chips UHF.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 4. PROPUESTA DE VALOR (Value Propositions) -->
+        <div class="canvas-card span-2-rows" style="grid-column: 3;">
+            <div class="card-header">
+                <span class="card-icon">💎</span>
+                <h3 class="card-title">Propuesta de Valor</h3>
+            </div>
+            <div class="card-content">
+                <ul>
+                    <li><strong>Carrera Inteligente:</strong> Telemetría médica e instantánea en vivo.</li>
+                    <li><strong>Seguridad Garantizada:</strong> Rescate médico SOS en &lt; 2 minutos.</li>
+                    <li><strong>Sostenibilidad Activa:</strong> Cero plásticos y reciclaje en el Malecón.</li>
+                    <li><strong>Diploma Digital:</strong> Marca neto al cruzar la meta.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 5. RELACIONES CON CLIENTES (Customer Relationships) -->
+        <div class="canvas-card" style="grid-column: 4; grid-row: 1;">
+            <div class="card-header">
+                <span class="card-icon">❤️</span>
+                <h3 class="card-title">Relaciones</h3>
+            </div>
+            <div class="card-content">
+                <ul>
+                    <li><strong>Notificaciones Push:</strong> Recomendaciones y clima.</li>
+                    <li><strong>Soporte en Vivo:</strong> Chat de incidencias.</li>
+                    <li><strong>Fotos Automatizadas:</strong> Vinculación QR.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 6. CANALES (Channels) -->
+        <div class="canvas-card" style="grid-column: 4; grid-row: 2;">
+            <div class="card-header">
+                <span class="card-icon">📢</span>
+                <h3 class="card-title">Canales</h3>
+            </div>
+            <div class="card-content">
+                <ul>
+                    <li><strong>Portal Web UNEV:</strong> Inscripción digital.</li>
+                    <li><strong>App Móvil Oficial:</strong> Seguimiento GPS.</li>
+                    <li><strong>Meta Ads:</strong> Campaña en redes sociales.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 7. SEGMENTOS DE CLIENTES (Customer Segments) -->
+        <div class="canvas-card span-2-rows" style="grid-column: 5;">
+            <div class="card-header">
+                <span class="card-icon">🎯</span>
+                <h3 class="card-title">Segmentos</h3>
+            </div>
+            <div class="card-content">
+                <ul>
+                    <li><strong>Comunidad UNEV:</strong> 800 estudiantes y docentes de Educación Física.</li>
+                    <li><strong>Atletas Locales:</strong> 400 corredores de clubes y público amateur.</li>
+                    <li><strong>Espectadores:</strong> Familiares que siguen el GPS en vivo.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 8. ESTRUCTURA DE COSTOS (Cost Structure) -->
+        <div class="canvas-card span-2.5-cols" style="grid-column: 1 / span 2; grid-row: 3;">
+            <div class="card-header">
+                <span class="card-icon">💳</span>
+                <h3 class="card-title">Estructura de Costos</h3>
+            </div>
+            <div class="card-content" style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <ul>
+                    <li><strong>Equipamiento:</strong> RD$ 420K (Kits).</li>
+                    <li><strong>Tecnología:</strong> RD$ 225K (RFID/AWS).</li>
+                    <li><strong>Logística:</strong> RD$ 240K (Carpas/Sonido).</li>
+                </ul>
+                <ul>
+                    <li><strong>Personal:</strong> RD$ 60K (Voluntarios).</li>
+                    <li><strong>Seguridad y Médico:</strong> RD$ 55K.</li>
+                    <li><strong>Fondo Contingencia:</strong> RD$ 95K.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 9. FUENTES DE INGRESOS (Revenue Streams) -->
+        <div class="canvas-card span-3-cols" style="grid-column: 3 / span 3; grid-row: 3;">
+            <div class="card-header">
+                <span class="card-icon">💰</span>
+                <h3 class="card-title">Fuentes de Ingresos</h3>
+            </div>
+            <div class="card-content" style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <ul>
+                    <li><strong>Inscripción UNEV:</strong> RD$ 360K (800 x RD$ 450).</li>
+                    <li><strong>Inscripción Público:</strong> RD$ 360K (400 x RD$ 900).</li>
+                    <li><strong>Subsidio UNEV:</strong> RD$ 100K (Rectoría).</li>
+                </ul>
+                <ul>
+                    <li><strong>Patrocinador Máster:</strong> RD$ 250K.</li>
+                    <li><strong>Patrocinador Oro:</strong> RD$ 225K (3 x RD$ 75K).</li>
+                    <li><strong>Merchandising:</strong> RD$ 45K (Venta en meta).</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal for details -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-modal">&times;</button>
+            <h3 class="modal-title" id="modal-title">Detalle del Bloque</h3>
+            <p class="modal-desc" id="modal-desc">Contenido detallado...</p>
+        </div>
+    </div>
+
+    <a href="presentacion_evento.html" class="back-link">◀ Volver a la Presentación Interactiva</a>
+
+    <script>
+        const cards = document.querySelectorAll('.canvas-card');
+        const modal = document.getElementById('details-modal');
+        const closeModal = document.getElementById('close-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+
+        const blockDetails = {
+            "Socios Clave": "Los socios clave garantizan la viabilidad y los permisos del maratón. UNEV lidera la organización académica y del voluntariado; la DIGESETT asegura el cierre del Malecón; la Policía Nacional custodia el orden; la Cruz Roja Dominicana aporta ambulancias avanzadas y personal médico en ruta; los patrocinadores privados financian camisetas e insumos de medallas.",
+            "Actividades Clave": "Comprende los procesos indispensables el día D: cronometraje RFID automático en checkpoints del KM 3, 5 y 7.5; patrullaje de seguridad y asistencia biomédica aérea mediante drones con cámaras térmicas; distribución de agua e hidratación isotónica biodegradable en ruta; y la toma de tiempos netos oficiales por el comité de jueces.",
+            "Recursos Clave": "Recursos tecnológicos y humanos de primer nivel: App móvil oficial con botón de pánico SOS y retransmisión de geolocalización GPS; 120 voluntarios de las escuelas de Educación Física e Informática de la UNEV; lectores UHF fijos autónomos; drones térmicos DJI; y las bases de datos de Postgres en AWS.",
+            "Propuesta de Valor": "Ofrecemos el primer evento de running inteligente y sostenible en Santo Domingo. Aseguramos la precisión de marcas de tiempo neto al milisegundo mediante RFID, un rescate médico en menos de 2 minutos vía alertas SOS GPS en vivo, y un compromiso ecológico estricto eliminando botellas plásticas en la costanera.",
+            "Relaciones": "Relación digital e interactiva: notificaciones push con consejos climáticos y alertas médicas en carrera, chat de soporte técnico integrado, y entrega de fotos de carrera vinculadas al dorsal de forma automatizada por reconocimiento de códigos QR en meta.",
+            "Canales": "Medios de captación y entrega de valor: portal web integrado para inscripciones y pago, App móvil 'UNEV Run' para seguimiento satelital de corredores por familiares, y campañas publicitarias en Meta Ads (Instagram/Facebook) dirigidas a clubes de running.",
+            "Segmentos": "Participantes directos: 800 estudiantes y colaboradores de la UNEV (Inscripción preferencial subsidiada); 400 atletas externos y de clubes de running nacionales; y espectadores de Santo Domingo que participan de la simulación del mapa en vivo.",
+            "Estructura de Costos": "Distribución financiera estricta: RD$ 420,000 en equipamiento físico (camisetas, medallas); RD$ 225,000 en tecnología (servidores AWS, alquiler de lectoras RFID, desarrollo de app); RD$ 240,000 en montaje logístico (carpas, sonido, baños); RD$ 60,000 en alimentación de personal; RD$ 55,000 en seguridad y médicos; y un fondo inamovible de imprevistos de RD$ 95,000.",
+            "Fuentes de Ingresos": "Modelo financiero mixto sostenible: RD$ 360,000 por cuotas de alumnos UNEV; RD$ 360,000 por inscripciones generales; RD$ 250,000 por Patrocinio Máster deportivo; RD$ 225,000 por tres patrocinadores Oro; RD$ 100,000 de subsidio de la Rectoría de la UNEV; y RD$ 45,000 por venta de productos conmemorativos en la meta."
+        };
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const titleText = card.querySelector('.card-title').textContent;
+                modalTitle.textContent = titleText;
+                modalDesc.textContent = blockDetails[titleText] || "Información detallada no disponible.";
+                modal.style.display = 'flex';
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

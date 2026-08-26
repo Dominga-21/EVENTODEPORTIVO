@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Control - UNEV Smart Run 10K</title>
+    <!-- Import stylesheet -->
+    <link rel="stylesheet" href="simulador_estilo.css">
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <div class="logo-icon">U</div>
+            <div class="logo-text">
+                <h2>UNEV Run 10K</h2>
+                <p>Centro de Control</p>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item active">
+                <button data-tab="dashboard">
+                    <span>📊</span> Control General
+                </button>
+            </li>
+            <li class="nav-item">
+                <button data-tab="inscripciones">
+                    <span>📝</span> Inscripciones (Lista)
+                </button>
+            </li>
+            <li class="nav-item">
+                <button data-tab="trello">
+                    <span>📋</span> Trello (Tareas)
+                </button>
+            </li>
+            <li class="nav-item">
+                <button data-tab="gantt">
+                    <span>📅</span> MS Project (Gantt)
+                </button>
+            </li>
+            <li class="nav-item">
+                <button data-tab="mapa">
+                    <span>🗺️</span> Mapa del Malecón
+                </button>
+            </li>
+            <li class="nav-item">
+                <button data-tab="excel">
+                    <span>🟢</span> Excel (Presupuesto)
+                </button>
+            </li>
+            <li class="nav-item">
+                <button data-tab="celular">
+                    <span>📱</span> App Móvil (UNEV Run)
+                </button>
+            </li>
+            <li class="nav-item">
+                <button data-tab="tics">
+                    <span>💡</span> Guía de TICs
+                </button>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <p>Materia: <strong>Tecnología Deportiva</strong></p>
+            <p>Maestra: <strong>Catherine Polanco</strong></p>
+            <p>Estudiantes: <strong>D. Rodríguez & L. Fulcar</strong></p>
+            <p style="font-size: 10px; margin-top: 8px; opacity: 0.7;">UNEV - 2026</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT WINDOW -->
+    <main class="main-content">
+        
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-title">
+                <h1 id="tab-title-text">Panel de Control de Mando</h1>
+                <p>Monitoreo operativo y tecnológico de la 1ra Carrera Interuniversitaria UNEV</p>
+            </div>
+            <div class="header-status">
+                <div class="status-badge">Sistema Online</div>
+            </div>
+        </header>
+
+        <!-- ========================================== -->
+        <!-- TAB 1: DASHBOARD CONTROL GENERAL -->
+        <!-- ========================================== -->
+        <section id="dashboard-tab" class="tab-content active">
+            <div class="kpi-grid">
+                <div class="kpi-card cyan">
+                    <span class="kpi-title">Inscritos Totales</span>
+                    <div class="kpi-value" id="kpi-inscritos">8</div>
+                    <span class="kpi-desc">Meta: 1,200 corredores</span>
+                </div>
+                <div class="kpi-card green">
+                    <span class="kpi-title">Presupuesto Estimado</span>
+                    <div class="kpi-value" id="kpi-presupuesto">RD$ 1,295,000</div>
+                    <span class="kpi-desc">Ingresos totales proyectados</span>
+                </div>
+                <div class="kpi-card orange">
+                    <span class="kpi-title">Superávit Neto</span>
+                    <div class="kpi-value" id="kpi-superavit">RD$ 225,000</div>
+                    <span class="kpi-desc">Destinado a gimnasio UNEV</span>
+                </div>
+                <div class="kpi-card red">
+                    <span class="kpi-title">Duración del Proyecto</span>
+                    <div class="kpi-value" id="kpi-project-dur">64 días</div>
+                    <span class="kpi-desc">Según Ruta Crítica Gantt</span>
+                </div>
+            </div>
+
+            <div class="panel-grid">
+                <!-- Telemetry Log -->
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h3>📡 Telemetría RFID en Tiempo Real</h3>
+                        <span style="font-size:12px; color:var(--text-secondary)">Paso por Puntos de Control</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Competidor</th>
+                                    <th>Punto de Control</th>
+                                    <th>Hora del Registro</th>
+                                    <th>Estado de Chip</th>
+                                </tr>
+                            </thead>
+                            <tbody id="telemetria-rfid">
+                                <tr>
+                                    <td colspan="4" style="text-align:center; color:var(--text-secondary); padding: 24px;">
+                                        Inicia la simulación en la pestaña "Mapa del Malecón" para ver la telemetría en vivo.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Distribution and weather card -->
+                <div style="display:flex; flex-direction:column; gap:20px;">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h3>📊 Distribución por Univ.</h3>
+                        </div>
+                        <div id="distribucion-univ">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    
+                    <div class="panel-card" style="background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 44, 89, 0.4));">
+                        <h4 style="margin-bottom:8px; font-size:15px; color:var(--neon-cyan)">☀️ Clima Santo Domingo</h4>
+                        <p style="font-size:24px; font-weight:700; margin-bottom:4px;">29°C</p>
+                        <p style="font-size:12px; color:var(--text-secondary)">Humedad: 82% | Viento: 14 km/h <br>Condición ideal para carrera en la costa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: INSCRIPCIONES Y LISTADO -->
+        <!-- ========================================== -->
+        <section id="inscripciones-tab" class="tab-content">
+            <div class="panel-grid" style="grid-template-columns: 1fr 2fr;">
+                
+                <!-- Registration Form -->
+                <div class="panel-card">
+                    <h3 style="margin-bottom: 20px;">📝 Registro de Corredores</h3>
+                    <form id="form-registro">
+                        <div class="form-group">
+                            <label for="reg-nombre">Nombre Completo</label>
+                            <input type="text" id="reg-nombre" class="form-control" placeholder="Ej. Juan Pérez" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-univ">Universidad</label>
+                            <select id="reg-univ" class="form-control">
+                                <option value="UNEV">UNEV</option>
+                                <option value="UASD">UASD</option>
+                                <option value="INTEC">INTEC</option>
+                                <option value="APEC">APEC</option>
+                                <option value="PUCMM">PUCMM</option>
+                                <option value="UNPHU">UNPHU</option>
+                                <option value="OTRA">OTRA</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-matricula">Matrícula (Solo estudiantes)</label>
+                            <input type="text" id="reg-matricula" class="form-control" placeholder="Ej. 2024-3201">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-cedula">Cédula de Identidad</label>
+                            <input type="text" id="reg-cedula" class="form-control" placeholder="Ej. 001-XXXXXXX-X" required>
+                        </div>
+                        <div class="form-group" style="display:flex; gap:12px;">
+                            <div style="flex:1;">
+                                <label for="reg-edad">Edad</label>
+                                <input type="number" id="reg-edad" class="form-control" min="15" max="80" value="21" required>
+                            </div>
+                            <div style="flex:1;">
+                                <label for="reg-cat">Categoría</label>
+                                <select id="reg-cat" class="form-control">
+                                    <option value="Estudiante">Estudiante</option>
+                                    <option value="Docente">Docente / Adm</option>
+                                    <option value="General">Público General</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width:100%; margin-top:10px;">Inscribir Atleta</button>
+                    </form>
+                </div>
+
+                <!-- Registration Database List -->
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h3>📋 Base de Datos de Inscritos</h3>
+                        <div style="display:flex; gap:12px;">
+                            <input type="text" id="buscar-inscrito" class="form-control" placeholder="Buscar por nombre..." style="width:180px; padding:6px 12px; font-size:13px;">
+                            <select id="filtrar-universidad" class="form-control" style="width:120px; padding:6px; font-size:13px;">
+                                <option value="TODAS">Ver Todas</option>
+                                <option value="UNEV">UNEV</option>
+                                <option value="UASD">UASD</option>
+                                <option value="INTEC">INTEC</option>
+                                <option value="APEC">APEC</option>
+                                <option value="PUCMM">PUCMM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive" style="max-height: 480px;">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Universidad</th>
+                                    <th>Matrícula</th>
+                                    <th>Cédula</th>
+                                    <th>Edad</th>
+                                    <th>Categoría</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-inscritos">
+                                <!-- Populated dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: TRELLO KANBAN BOARD -->
+        <!-- ========================================== -->
+        <section id="trello-tab" class="tab-content">
+            <div style="margin-bottom:20px; background:rgba(0,242,254,0.05); padding:16px; border-radius:8px; border:1px solid rgba(0,242,254,0.15)">
+                <h4 style="color:var(--neon-cyan); margin-bottom:4px;">💡 Tablero de Gestión Kanban (Trello)</h4>
+                <p style="font-size:13px; color:var(--text-secondary)">Esta simulación replica el tablero de control del comité organizador. Puedes desplazar las tareas entre las columnas usando las flechas de dirección (◀ / ▶) en cada tarjeta o arrastrándolas con el ratón.</p>
+            </div>
+            
+            <div class="kanban-board">
+                <!-- Columna 1: Por Hacer -->
+                <div class="kanban-column">
+                    <div class="column-header">
+                        <span class="column-title">1. Por Hacer</span>
+                        <span class="column-count" id="count-todo">0</span>
+                    </div>
+                    <div class="kanban-cards" id="trello-todo">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Columna 2: En Proceso -->
+                <div class="kanban-column">
+                    <div class="column-header">
+                        <span class="column-title">2. En Proceso</span>
+                        <span class="column-count" id="count-in-progress">0</span>
+                    </div>
+                    <div class="kanban-cards" id="trello-in-progress">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Columna 3: Control de Calidad -->
+                <div class="kanban-column">
+                    <div class="column-header">
+                        <span class="column-title">3. Control de Calidad</span>
+                        <span class="column-count" id="count-review">0</span>
+                    </div>
+                    <div class="kanban-cards" id="trello-review">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Columna 4: Completado -->
+                <div class="kanban-column">
+                    <div class="column-header">
+                        <span class="column-title">4. Completado</span>
+                        <span class="column-count" id="count-done">0</span>
+                    </div>
+                    <div class="kanban-cards" id="trello-done">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 4: MS PROJECT GANTT CHART -->
+        <!-- ========================================== -->
+        <section id="gantt-tab" class="tab-content">
+            <div style="margin-bottom:20px; background:rgba(255,255,255,0.03); padding:16px; border-radius:8px; border:1px solid var(--border-color)">
+                <h4 style="color:var(--text-primary); margin-bottom:4px;">⏱️ Cronograma Avanzado de Tiempos y Ruta Crítica</h4>
+                <p style="font-size:13px; color:var(--text-secondary)">Modifica las duraciones de las tareas en la columna <strong>d (días)</strong>. La simulación actualizará automáticamente los tiempos de inicio de las tareas sucesoras basándose en las dependencias y recalculará la duración total del proyecto. La ruta crítica está resaltada en <strong>Rojo Neón</strong>.</p>
+            </div>
+
+            <div class="gantt-container">
+                <div class="gantt-grid">
+                    <!-- Left task list -->
+                    <div class="gantt-sidebar-tasks">
+                        <div class="gantt-header-cell">Nombre de la Tarea</div>
+                        <div id="gantt-task-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <!-- Right bars area -->
+                    <div class="gantt-timeline-area" id="gantt-bars-area">
+                        <div class="gantt-timeline-weeks">
+                            <div class="gantt-week">Semanas 1-2</div>
+                            <div class="gantt-week">Semanas 3-4</div>
+                            <div class="gantt-week">Semanas 5-6</div>
+                            <div class="gantt-week">Semanas 7-8</div>
+                            <div class="gantt-week">Semanas 9-10</div>
+                            <div class="gantt-week">Semanas 11-12</div>
+                        </div>
+                        <!-- Bar rows added here by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 5: MALECON INTERACTIVE MAP -->
+        <!-- ========================================== -->
+        <section id="mapa-tab" class="tab-content">
+            <div class="map-panel">
+                <div class="map-control-bar">
+                    <div>
+                        <h3>🏁 Circuito Oficial: Av. George Washington (El Malecón)</h3>
+                        <p style="font-size:13px; color:var(--text-secondary); margin-top:2px;">Haz clic en los nodos de control del mapa para desplegar su estado operativo y seguridad.</p>
+                    </div>
+                    <button class="btn-primary" id="btn-iniciar-mapa">Iniciar Simulación</button>
+                </div>
+
+                <div class="map-viewport">
+                    <div class="map-canvas-container" id="map-canvas-container">
+                        <!-- Canvas/SVG drawn by JS -->
+                    </div>
+                    
+                    <!-- Floating Info Card -->
+                    <div class="map-card-info" id="map-card">
+                        <h4 class="map-card-title" id="map-card-title">Nodo del Circuito</h4>
+                        <p class="map-card-content" id="map-card-content">Selecciona un punto del mapa para auditar.</p>
+                        <span class="map-card-tag" id="map-card-tag">Operaciones</span>
+                    </div>
+                </div>
+
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: var(--neon-cyan)"></div>
+                        <span>Ruta de Carrera (10K)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: var(--neon-green)"></div>
+                        <span>Punto de Control Activo</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: var(--neon-orange)"></div>
+                        <span>Puesto de Hidratación</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: var(--neon-red)"></div>
+                        <span>Seguridad / Ambulancia</span>
+                    </div>
+                    <div class="legend-item">
+                        <span style="color:var(--text-primary)">●</span>
+                        <span>Corredores Activos (Simulados)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 6: EXCEL BUDGET SPREADSHEET -->
+        <!-- ========================================== -->
+        <section id="excel-tab" class="tab-content">
+            <div style="margin-bottom:20px; background:rgba(16,124,65,0.05); padding:16px; border-radius:8px; border:1px solid rgba(16,124,65,0.2)">
+                <h4 style="color:#107C41; margin-bottom:4px;">📊 Simulador Financiero en Microsoft Excel</h4>
+                <p style="font-size:13px; color:var(--text-secondary)">Este simulador interactivo emula una hoja de cálculo en Excel. Puedes modificar los valores en las celdas editables (resaltadas con bordes delgados) y las fórmulas recalcularán inmediatamente los ingresos totales, los egresos, el superávit y el <strong>Punto de Equilibrio</strong> del evento deportivo.</p>
+            </div>
+
+            <div class="panel-card">
+                <div class="excel-grid-container">
+                    <table class="excel-grid">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">Fila</th>
+                                <th>Columna A (Concepto Financiero)</th>
+                                <th style="width: 150px;">Columna B (Fórmula / Valor)</th>
+                                <th>Columna C (Tipo de Celda)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- SECCIÓN INGRESOS -->
+                            <tr class="excel-header">
+                                <td>-</td>
+                                <td colspan="3" style="text-align:left;">INGRESOS PROYECTADOS (ENTRADAS Y PATROCINIOS)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;">1</td>
+                                <td>Costo Boleta Estudiante UNEV (800 participantes esperados)</td>
+                                <td>RD$ <input type="number" id="ex-insc-est" class="excel-cell-input" value="450"></td>
+                                <td>Entrada Manual (Celda Activa)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;">2</td>
+                                <td>Costo Boleta Público General (400 participantes esperados)</td>
+                                <td>RD$ <input type="number" id="ex-insc-gen" class="excel-cell-input" value="900"></td>
+                                <td>Entrada Manual (Celda Activa)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;">3</td>
+                                <td>Patrocinio Principal (Master)</td>
+                                <td>RD$ <input type="number" id="ex-pat-master" class="excel-cell-input" value="250000"></td>
+                                <td>Entrada Manual (Celda Activa)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;">4</td>
+                                <td>Patrocinios Oro (3 marcas asociadas)</td>
+                                <td>RD$ <input type="number" id="ex-pat-oro" class="excel-cell-input" value="225000"></td>
+                                <td>Entrada Manual (Celda Activa)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;">5</td>
+                                <td>Subsidio de Fomento UNEV (Rectoría)</td>
+                                <td class="excel-formula-cell">RD$ 100,000</td>
+                                <td>Valor Fijo</td>
+                            </tr>
+                            <tr style="background-color: rgba(0,242,254,0.05)">
+                                <td style="text-align:center; font-weight:700;">6</td>
+                                <td><strong>INGRESOS TOTALES (=SUMA(B1*800; B2*400; B3; B4; B5))</strong></td>
+                                <td class="excel-formula-cell" id="ex-total-ingresos" style="color:var(--neon-cyan)">RD$ 0</td>
+                                <td>FÓRMULA AUTOMÁTICA</td>
+                            </tr>
+
+                            <!-- SECCIÓN EGRESOS -->
+                            <tr class="excel-header">
+                                <td>-</td>
+                                <td colspan="3" style="text-align:left;">EGRESOS ESTIMADOS (COSTOS DIRECTOS)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;">7</td>
+                                <td>Tecnología: Alquiler de arcos y 1,200 chips RFID</td>
+                                <td>RD$ <input type="number" id="ex-cost-rfid" class="excel-cell-input" value="180000"></td>
+                                <td>Entrada Manual (Celda Activa)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;">8</td>
+                                <td>Tecnología: Desarrollo y Servidores AWS de la App Móvil</td>
+                                <td>RD$ <input type="number" id="ex-cost-app" class="excel-cell-input" value="45000"></td>
+                                <td>Entrada Manual (Celda Activa)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;">9</td>
+                                <td>Materiales: 1,200 Camisetas Dry-Fit y Medallas Metálicas</td>
+                                <td>RD$ <input type="number" id="ex-cost-camisetas" class="excel-cell-input" value="420000"></td>
+                                <td>Entrada Manual (Celda Activa)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;">10</td>
+                                <td>Logística: Carpas, Hidratación, Seguridad y Ambulancias</td>
+                                <td>RD$ <input type="number" id="ex-cost-infra" class="excel-cell-input" value="155000"></td>
+                                <td>Entrada Manual (Celda Activa)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;">11</td>
+                                <td>Operación: Voluntariado, Premiación y Marketing Digital</td>
+                                <td>RD$ <input type="number" id="ex-cost-otros" class="excel-cell-input" value="270000"></td>
+                                <td>Entrada Manual (Celda Activa)</td>
+                            </tr>
+                            <tr style="background-color: rgba(255,94,54,0.05)">
+                                <td style="text-align:center; font-weight:700;">12</td>
+                                <td><strong>EGRESOS TOTALES (=SUMA(B7:B11))</strong></td>
+                                <td class="excel-formula-cell" id="ex-total-egresos" style="color:var(--neon-orange)">RD$ 0</td>
+                                <td>FÓRMULA AUTOMÁTICA</td>
+                            </tr>
+
+                            <!-- RESUMEN FINAL -->
+                            <tr class="excel-header">
+                                <td>-</td>
+                                <td colspan="3" style="text-align:left;">BALANCES Y MÉTRICAS CLAVE</td>
+                            </tr>
+                            <tr style="font-weight:700;">
+                                <td style="text-align:center;">13</td>
+                                <td>SUPERÁVIT PROYECTADO (=B6-B12)</td>
+                                <td class="excel-formula-cell" id="ex-balance" style="font-size:15px;">RD$ 0</td>
+                                <td>FÓRMULA AUTOMÁTICA</td>
+                            </tr>
+                            <tr style="font-weight:700;">
+                                <td style="text-align:center;">14</td>
+                                <td>PUNTO DE EQUILIBRIO DE CORREDORES</td>
+                                <td class="excel-formula-cell" id="ex-punto-equilibrio" style="color:white;">0</td>
+                                <td>FÓRMULA AUTOMÁTICA</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 7: SIMULADOR DE APLICACIÓN MÓVIL (CELULAR) -->
+        <!-- ========================================== -->
+        <section id="celular-tab" class="tab-content">
+            <h3 style="margin-bottom:16px;">📱 Simulador Interactivo de App Móvil, SOS y Chip RFID</h3>
+            <p style="color:var(--text-secondary); margin-bottom:24px;">Prueba las tres tecnologías integradas desde el punto de vista del atleta. Haz clic en los botones de navegación del teléfono virtual para simular las funciones.</p>
+            
+            <div style="display:grid; grid-template-columns: 320px 1fr; gap:40px; align-items:start;">
+                
+                <!-- Celular Virtual Chassis -->
+                <div class="phone-container">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        
+                        <!-- Status Bar -->
+                        <div class="phone-status-bar">
+                            <span>UNEV Run</span>
+                            <span>🔋 85% • 5G</span>
+                        </div>
+                        
+                        <!-- Screen Contents -->
+                        <div class="phone-body" id="phone-screen-body">
+                            
+                            <!-- Screen 1: Dorsal / Perfil -->
+                            <div class="phone-tab-content active" id="phone-dorsal">
+                                <h4 style="color:white; margin-bottom:8px; font-size:14px; text-align:center;">Dorsal Digital Oficial</h4>
+                                <div class="phone-dorsal-card">
+                                    <h5 style="font-size:12px; color:#555; text-transform:uppercase;">UNEV SMART RUN 10K</h5>
+                                    <p style="font-size:36px; font-weight:900; margin:10px 0; color:#0F2C59;">4125</p>
+                                    <p style="font-weight:700; font-size:14px; color:#333;">Leandro Fulcar</p>
+                                    <span style="font-size:11px; background:#e6f9fa; color:#00a2ae; padding:2px 8px; border-radius:10px; font-weight:700;">Categoría: Estudiante</span>
+                                    <div style="margin-top:15px; border-top:1px dashed #ccc; padding-top:10px;">
+                                        <p style="font-size:10px; color:#666;">Chip RFID Activo UHF Pasivo</p>
+                                        <div class="virtual-wristband">
+                                            <span style="font-size:9px; color:white; font-weight:700;">UNEV ATHLETICS CHIP</span>
+                                            <div class="virtual-chip"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="wristband-scan-btn" id="simular-rfid-btn" style="margin-top:15px; width:100%;">
+                                    📡 Cruzar Lector RFID (KM 5)
+                                </button>
+                            </div>
+                            
+                            <!-- Screen 2: Mapa GPS -->
+                            <div class="phone-tab-content" id="phone-mapa">
+                                <h4 style="color:white; margin-bottom:10px; font-size:14px; text-align:center;">Ubicación GPS Costanera</h4>
+                                <div style="background:#111; flex-grow:1; border-radius:8px; border:1px solid #333; overflow:hidden; position:relative; min-height:220px; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                                    <!-- Mini Map Representation -->
+                                    <div style="width:100%; height:100%; position:absolute; top:0; left:0; opacity:0.6; background: radial-gradient(circle at center, #1e4e8c 0%, #000 100%);"></div>
+                                    <p style="z-index:2; font-size:11px; font-weight:700; color:var(--neon-cyan)">LEANDRO FULCAR EN RUTA</p>
+                                    <div style="width:12px; height:12px; border-radius:50%; background:var(--neon-cyan); box-shadow:0 0 10px var(--neon-cyan); z-index:2; margin-top:10px; animation: pulse 1s infinite alternate;"></div>
+                                    <p style="z-index:2; font-size:9px; color:var(--text-secondary); margin-top:20px;">Coordenadas: 18.4606° N, 69.9197° W</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Screen 3: Alerta SOS -->
+                            <div class="phone-tab-content" id="phone-sos">
+                                <h4 style="color:white; margin-bottom:10px; font-size:14px; text-align:center;">SOS • Alerta de Emergencia</h4>
+                                <p style="font-size:11px; color:var(--text-secondary); text-align:center; margin-bottom:15px;">Presiona el botón para enviar tu alerta de salud al Centro de Mando de la UNEV y Cruz Roja.</p>
+                                
+                                <button class="sos-trigger-btn" id="phone-sos-btn">SOS</button>
+                                
+                                <div style="background:rgba(255,255,255,0.02); padding:10px; border-radius:6px; border:1px solid rgba(255,255,255,0.05); font-size:11px; color:var(--text-secondary); line-height:1.5;">
+                                    <strong>Ficha Médica Asociada:</strong><br>
+                                    • Alumno: Leandro Fulcar (UNEV)<br>
+                                    • Sangre: O+ • Asma: No<br>
+                                    • Contacto: Dominga Rodríguez
+                                </div>
+                            </div>
+                            
+                        </div>
+                        
+                        <!-- Phone Bottom Nav Bar -->
+                        <div class="phone-nav-bar">
+                            <button class="phone-nav-item active" data-phone-tab="phone-dorsal">
+                                <span class="icon">🏷️</span>
+                                <span>Dorsal</span>
+                            </button>
+                            <button class="phone-nav-item" data-phone-tab="phone-mapa">
+                                <span class="icon">🗺️</span>
+                                <span>GPS</span>
+                            </button>
+                            <button class="phone-nav-item" data-phone-tab="phone-sos">
+                                <span class="icon">🚨</span>
+                                <span>Alerta SOS</span>
+                            </button>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <!-- Explanations Column -->
+                <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:24px;">
+                    <h4 style="color:white; margin-bottom:15px; border-bottom:1px solid var(--border-color); padding-bottom:8px;">💡 Procesos de Simulación de Campo</h4>
+                    
+                    <div style="display:flex; flex-direction:column; gap:20px; font-size:13px; line-height:1.6;">
+                        <div>
+                            <h5 style="color:var(--neon-cyan); margin-bottom:4px;">1. Simulación de la Pulsera / Dorsal RFID</h5>
+                            <p style="color:var(--text-secondary)">
+                                <strong>¿Cómo funciona?</strong> Al presionar el botón "Cruzar Lector RFID (KM 5)", simularás el cruce del competidor Leandro Fulcar por el lector del retorno de carrera.
+                            </p>
+                            <p style="color:var(--neon-green); font-weight:600; margin-top:4px;">➔ Acción: Ve a la pestaña "Dorsal" en el celular y haz clic en el botón azul de transmisión RFID. Luego, ve a la pestaña "Control General" y verás el registro en la telemetría en vivo.</p>
+                        </div>
+                        <div>
+                            <h5 style="color:var(--neon-red); margin-bottom:4px;">2. Simulación de la Alerta Médica SOS</h5>
+                            <p style="color:var(--text-secondary)">
+                                <strong>¿Cómo funciona?</strong> Al presionar el gran botón rojo "SOS" en el celular, simularás un colapso cardíaco o fatiga térmica. Se despachará una ambulancia avanzada al kilómetro exacto del Malecón.
+                            </p>
+                            <p style="color:var(--neon-green); font-weight:600; margin-top:4px;">➔ Acción: Ve a la pestaña "Alerta SOS" del celular, presiona el botón rojo y observa la alerta del Centro de Control de la UNEV.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 8: TECNOLOGÍA TIC DETAIL -->
+        <!-- ========================================== -->
+        <section id="tics-tab" class="tab-content">
+            <h3 style="margin-bottom:16px;">💡 Gestión de Herramientas TIC en Eventos Deportivos</h3>
+            <p style="color:var(--text-secondary); line-height:1.6; margin-bottom:24px;">En el ámbito de la <strong>Tecnología Deportiva</strong>, la planificación operativa no puede depender de procesos manuales. A continuación, se detalla qué son, para qué sirven y cómo se aplican las herramientas tecnológicas implementadas en la planificación de la <strong>UNEV Smart Run 10K</strong>:</p>
+            
+            <div class="tic-grid">
+                
+                <!-- MS Project -->
+                <div class="tic-card">
+                    <div class="tic-card-header">
+                        <div class="tic-icon project">P</div>
+                        <h4>Microsoft Project</h4>
+                    </div>
+                    <p><strong>¿Qué es?</strong> Es un software de administración de proyectos diseñado para planificar tareas, asignar recursos y dar seguimiento a cronogramas.</p>
+                    <p><strong>¿Para qué se usa?</strong> Se utiliza para estructurar la ruta crítica del evento. Identifica qué actividades (como conseguir permisos o calibrar chips) son vitales y no pueden retrasarse sin posponer la carrera.</p>
+                    <span class="tic-spec">Aplicado en: Pestaña "MS Project (Gantt)"</span>
+                </div>
+
+                <!-- Trello -->
+                <div class="tic-card">
+                    <div class="tic-card-header">
+                        <div class="tic-icon trello">T</div>
+                        <h4>Trello (Tablero Kanban)</h4>
+                    </div>
+                    <p><strong>¿Qué es?</strong> Es una aplicación de gestión de proyectos basada en la metodología Kanban. Representa tareas mediante tarjetas en columnas de estado.</p>
+                    <p><strong>¿Para qué se usa?</strong> Descentraliza la organización del equipo. Permite a los comités de la UNEV (seguridad, TI, logística) ver las tareas pendientes, activas e inspeccionadas de forma visual y cooperativa en la nube.</p>
+                    <span class="tic-spec">Aplicado en: Pestaña "Trello (Tareas)"</span>
+                </div>
+
+                <!-- Excel -->
+                <div class="tic-card">
+                    <div class="tic-card-header">
+                        <div class="tic-icon excel">E</div>
+                        <h4>Microsoft Excel</h4>
+                    </div>
+                    <p><strong>¿Qué es?</strong> Una hoja de cálculo que permite realizar operaciones matemáticas, análisis de datos y gráficos dinámicos de forma rápida.</p>
+                    <p><strong>¿Para qué se usa?</strong> Controla el presupuesto en tiempo real. Modela escenarios simulados para estimar el superávit neto y calcula automáticamente el número mínimo de boletos que deben venderse para sufragar los gastos.</p>
+                    <span class="tic-spec">Aplicado en: Pestaña "Excel (Presupuesto)"</span>
+                </div>
+
+                <!-- RFID -->
+                <div class="tic-card">
+                    <div class="tic-card-header">
+                        <div class="tic-icon rfid">R</div>
+                        <h4>Cronometraje RFID</h4>
+                    </div>
+                    <p><strong>¿Qué es?</strong> Identificación por Radiofrecuencia. Utiliza chips pasivos adheridos a los dorsales de los corredores y antenas electromagnéticas en el suelo.</p>
+                    <p><strong>¿Para qué se usa?</strong> Registra el instante exacto en que un corredor cruza los checkpoints del Malecón. Garantiza precisión milimétrica de resultados y evita trampas en la ruta.</p>
+                    <span class="tic-spec">Aplicado en: Pestaña "Control General / Mapa"</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Load main script -->
+    <script src="simulador_logica.js"></script>
+</body>
+</html>
