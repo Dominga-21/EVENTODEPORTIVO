@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación Interactiva - Gran Maratón Inteligente UNEV 2026</title>
+    <!-- Import Stylesheets -->
+    <link rel="stylesheet" href="presentacion_estilo.css">
+</head>
+<body>
+
+    <div class="presentation-container">
+        
+        <!-- Top Progress Bar -->
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill"></div>
+        </div>
+
+        <!-- Presentation Header Info -->
+        <header class="presentation-header">
+            <div class="header-logo">
+                <div class="icon">U</div>
+                <span>UNEV 2026 - Tecnología Deportiva</span>
+            </div>
+            <div id="phase-indicator" class="header-phase">Bienvenida</div>
+        </header>
+
+        <!-- Slides Wrapper -->
+        <div class="slides-wrapper">
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 1: PORTADA -->
+            <!-- ========================================== -->
+            <div class="slide active">
+                <div class="slide-portada">
+                    <span class="slide-num">PROYECTO DE GESTIÓN</span>
+                    <h1 class="portada-title">Gran Maratón Deportivo Inteligente UNEV 2026</h1>
+                    <p style="font-size: 18px; color: var(--text-secondary); max-width: 700px; margin-top: 10px;">
+                        Integración Estratégica de TICs, Cronometraje RFID, Tableros Ágiles y Monitoreo Biomédico en Vivo
+                    </p>
+                    
+                    <div class="portada-meta">
+                        <div class="meta-box">
+                            <h4>Presentado Por</h4>
+                            <p>Dominga Rodríguez</p>
+                            <p>Leandro Fulcar</p>
+                        </div>
+                        <div class="meta-box">
+                            <h4>Asignatura y Docente</h4>
+                            <p>Tecnología Deportiva</p>
+                            <p>Catherine Polanco</p>
+                        </div>
+                        <div class="meta-box">
+                            <h4>Institución</h4>
+                            <p>Universidad Nacional Evangélica</p>
+                            <p>(UNEV)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 2: INTRODUCCIÓN Y JUSTIFICACIÓN -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 02 de 20</span>
+                        <h2 class="slide-title">Introducción & Justificación</h2>
+                        <p class="slide-desc">
+                            El maratón inteligente une el deporte de alto rendimiento y las tecnologías digitales de vanguardia (IoT, IA, y Gestión Web) en Santo Domingo.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Concepto Smart Event:</strong> Conectar corredores, personal médico y seguridad en una sola red digital.</li>
+                            <li><strong class="highlight-text">Ubicación Estratégica:</strong> Avenida George Washington (El Malecón) por su perfil plano y atractivo urbano.</li>
+                            <li><strong class="highlight-text">Justificación de Seguridad:</strong> El clima caluroso de Santo Domingo exige monitoreo térmico en vivo y alertas SOS GPS.</li>
+                        </ul>
+                    </div>
+                    <div class="slide-visual">
+                        <div class="visual-card">
+                            <h3 style="color:var(--neon-cyan); margin-bottom:12px;">¿Por qué un Maratón Inteligente?</h3>
+                            <p style="font-size:14px; color:var(--text-secondary); margin-bottom:20px; line-height:1.6;">
+                                Las carreras tradicionales sufren de desorganización en el flujo de competidores y demoras de más de 8 minutos ante emergencias médicas. Con la digitalización, centralizamos las operaciones.
+                            </p>
+                            <div style="background:rgba(255,255,255,0.02); padding:16px; border-radius:8px; border-left:3px solid var(--neon-cyan);">
+                                <h4 style="font-size:13px; color:white; margin-bottom:4px;">Mitigación Térmica</h4>
+                                <p style="font-size:12px; color:var(--text-secondary)">Salida a las 5:30 A.M. con soporte de telemetría médica en vivo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 3: PLANTEAMIENTO DEL PROBLEMA -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 03 de 20</span>
+                        <h2 class="slide-title">Planteamiento del Problema</h2>
+                        <p class="slide-desc">
+                            Los eventos deportivos masivos en la República Dominicana se enfrentan a problemas de coordinación analógica.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Problema Central:</strong> Falta de comunicación y control en tiempo real entre hidratación, médicos y tránsito.</li>
+                            <li><strong class="highlight-text">Causas Principales:</strong> Uso de metodologías manuales e ineficiencia en control perimetral.</li>
+                            <li><strong class="highlight-text">Consecuencias Graves:</strong> Desvíos financieros, fraude de ruta y tiempos de rescate médico tardíos.</li>
+                        </ul>
+                    </div>
+                    <div class="slide-visual">
+                        <div class="visual-card" style="padding:20px;">
+                            <h4 style="color:var(--neon-red); margin-bottom:15px; font-weight:700;">Factores de Riesgo en Carreras Tradicionales</h4>
+                            <table style="width:100%; border-collapse:collapse; font-size:12px; color:var(--text-secondary);">
+                                <thead>
+                                    <tr style="border-bottom:1px solid var(--border-color); color:white;">
+                                        <th style="padding:8px 0; text-align:left;">Factor</th>
+                                        <th style="padding:8px 0; text-align:center;">Impacto</th>
+                                        <th style="padding:8px 0; text-align:right;">Solución Inteligente</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.02)">
+                                        <td style="padding:8px 0;">Salud / Calor</td>
+                                        <td style="padding:8px 0; text-align:center; color:var(--neon-orange)">Crítico</td>
+                                        <td style="padding:8px 0; text-align:right; color:var(--neon-cyan)">Botón SOS GPS</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.02)">
+                                        <td style="padding:8px 0;">Fraude en Ruta</td>
+                                        <td style="padding:8px 0; text-align:center; color:var(--neon-orange)">Moderado</td>
+                                        <td style="padding:8px 0; text-align:right; color:var(--neon-cyan)">Checkpoints RFID</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.02)">
+                                        <td style="padding:8px 0;">Tránsito / DIGESETT</td>
+                                        <td style="padding:8px 0; text-align:center; color:var(--neon-red)">Crítico</td>
+                                        <td style="padding:8px 0; text-align:right; color:var(--neon-cyan)">Patrullaje Drones</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 4: OBJETIVOS DEL PROYECTO -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 04 de 20</span>
+                        <h2 class="slide-title">Objetivos del Proyecto</h2>
+                        <p class="slide-desc">
+                            Establecer un precedente logístico en Santo Domingo mediante metas e indicadores cuantificables.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Objetivo General:</strong> Planificar e implementar un plan basado en TICs con 99.9% de precisión en cronometraje.</li>
+                            <li><strong class="highlight-text">Rescate Médico:</strong> Tiempo máximo de arribo médico menor a 2 minutos ante incidentes.</li>
+                            <li><strong class="highlight-text">Inscritos UNEV:</strong> Alcanzar a 1,200 atletas (800 de la UNEV y 400 externos).</li>
+                        </ul>
+                    </div>
+                    <div class="slide-visual" style="padding:20px;">
+                        <img src="images/inscripciones_universitarias.png" class="visual-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 5: ESTUDIO DE VIABILIDAD -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 05 de 20</span>
+                        <h2 class="slide-title">Estudio de Viabilidad & FODA</h2>
+                        <p class="slide-desc">
+                            El proyecto es viable en todas sus aristas operativas, ambientales y financieras.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Técnica:</strong> Redes móviles celulares 4G/5G y chips de UHF estables en Santo Domingo.</li>
+                            <li><strong class="highlight-text">Económica:</strong> Equilibrio a partir de 951 inscritos, garantizando superávit.</li>
+                            <li><strong class="highlight-text">Social:</strong> Alianzas con la alcaldía de Santo Domingo y Cruz Roja.</li>
+                        </ul>
+                        <a href="canvas_proyecto.html" target="_blank" class="sim-link-btn">Ver Canvas Estratégico Interactivo 📊</a>
+                    </div>
+                    <div class="slide-visual">
+                        <div class="foda-slide-grid">
+                            <div class="foda-box f">
+                                <h5>Fortalezas</h5>
+                                <ul>
+                                    <li>Soporte UNEV</li>
+                                    <li>Sistemas RFID</li>
+                                </ul>
+                            </div>
+                            <div class="foda-box o">
+                                <h5>Oportunidades</h5>
+                                <ul>
+                                    <li>Novedad Smart</li>
+                                    <li>Patrocinio ARS</li>
+                                </ul>
+                            </div>
+                            <div class="foda-box d">
+                                <h5>Debilidades</h5>
+                                <ul>
+                                    <li>Dependencia LTE</li>
+                                    <li>Publicidad baja</li>
+                                </ul>
+                            </div>
+                            <div class="foda-box a">
+                                <h5>Amenazas</h5>
+                                <ul>
+                                    <li>Lluvias/Clima</li>
+                                    <li>Cortes de luz</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 6: PLANIFICACIÓN EN MS PROJECT -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 06 de 20</span>
+                        <h2 class="slide-title">MS Project: ¿Cómo funciona?</h2>
+                        <p class="slide-desc">
+                            <strong>Funcionamiento:</strong> Desglosamos las tareas del proyecto en 12 semanas de ejecución y definimos sus dependencias (ej. no se pueden comprar chips sin validar las matrículas).
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Ventajas:</strong> Permite identificar la <em>Ruta Crítica</em> (las tareas rojas en el Gantt) que no tienen holgura de tiempo.</li>
+                            <li><strong class="highlight-text">Evita Cuellos de Botella:</strong> Organiza la entrega física de kits de forma coordinada con la proveedora local de Santo Domingo.</li>
+                        </ul>
+                    </div>
+                    <div class="slide-visual" style="padding:20px;">
+                        <img src="images/gantt_chart.jpg" class="visual-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 7: SIMULADOR MS PROJECT -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 07 de 20</span>
+                        <h2 class="slide-title">Simulador MS Project (Gantt)</h2>
+                        <p class="slide-desc">
+                            Ajusta de forma dinámica la duración de las tareas y observa cómo se recalculan automáticamente la ruta crítica y la duración del proyecto.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Ruta Crítica Automática:</strong> Las tareas críticas se resaltan en color rojo neón.</li>
+                            <li><strong class="highlight-text">Recálculo Dinámico:</strong> Cambios en las tareas críticas alteran la fecha de meta del proyecto.</li>
+                        </ul>
+                        <a href="simulador_evento.html#gantt" target="_blank" class="sim-link-btn">Abrir Simulador Standalone ↗</a>
+                    </div>
+                    <div class="slide-visual">
+                        <iframe src="simulador_evento.html#gantt"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 8: GESTIÓN DE TAREAS CON TRELLO -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 08 de 20</span>
+                        <h2 class="slide-title">Trello: ¿Cómo funciona?</h2>
+                        <p class="slide-desc">
+                            <strong>Funcionamiento:</strong> Un tablero Kanban digital donde cada tarea logística (como comprar medallas o coordinar Cruz Roja) se representa como una tarjeta física que se desplaza de columna.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Ventajas:</strong> Elimina reuniones innecesarias de comisiones organizadoras. Permite a Leandro y Dominga ver el avance del voluntariado en tiempo real.</li>
+                            <li><strong>Responsables Asignados:</strong> Cada voluntario sabe exactamente qué debe hacer y cuándo enviarlo a revisión.</li>
+                        </ul>
+                    </div>
+                    <div class="slide-visual" style="padding:20px;">
+                        <img src="images/trello_board.jpg" class="visual-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 9: SIMULADOR DE TRELLO -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 09 de 20</span>
+                        <h2 class="slide-title">Simulador de Tarea Kanban</h2>
+                        <p class="slide-desc">
+                            Interactúa con el tablero de Trello: mueve las tarjetas de tareas logísticas y de seguridad entre las columnas para simular el flujo del comité organizador.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Interactividad Completa:</strong> Botones para mover tarjetas a la izquierda o derecha en tiempo real.</li>
+                            <li><strong class="highlight-text">Control del Voluntariado:</strong> Monitoreo de avances operacionales desde el Centro de Mando.</li>
+                        </ul>
+                        <a href="simulador_evento.html#trello" target="_blank" class="sim-link-btn">Abrir Trello Standalone ↗</a>
+                    </div>
+                    <div class="slide-visual">
+                        <iframe src="simulador_evento.html#trello"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 10: PROCESO DE INSCRIPCIÓN DIGITAL -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 10 de 20</span>
+                        <h2 class="slide-title">Inscripción Digital UNEV</h2>
+                        <p class="slide-desc">
+                            Automatización de registros web para mitigar el uso de papel y acelerar la entrega de kits físicos.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Ficha Digital:</strong> Registro de tipo de sangre, contactos y exenciones.</li>
+                            <li><strong class="highlight-text">Validación Académica:</strong> Entrada de matrícula para descuento inmediato a estudiantes.</li>
+                            <li><strong class="highlight-text">Confirmación QR:</strong> Envío de código QR por correo electrónico para retirar el kit de carrera en el gimnasio UNEV.</li>
+                        </ul>
+                    </div>
+                    <div class="slide-visual">
+                        <div class="visual-card">
+                            <h3 style="color:var(--neon-cyan); margin-bottom:12px;">Flujo de Entrega (Kit)</h3>
+                            <ol style="font-size:13px; color:var(--text-secondary); padding-left:20px; display:flex; flex-direction:column; gap:8px;">
+                                <li>Llegada del atleta al gimnasio.</li>
+                                <li>Escaneo del código QR del dorsal desde la App móvil.</li>
+                                <li>Validación de talla de camiseta y entrega en 45 segundos.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 11: SIMULADOR DE INSCRIPCIONES -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 11 de 20</span>
+                        <h2 class="slide-title">Simulador de Registro e Inscritos</h2>
+                        <p class="slide-desc">
+                            Registra un nuevo corredor en el formulario y observa cómo se actualiza automáticamente la base de datos de inscritos y los gráficos.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Formulario Inteligente:</strong> Validaciones en vivo y asignación de dorsal.</li>
+                            <li><strong class="highlight-text">Tabla de Listado:</strong> Filtra y busca por universidad en la base de datos.</li>
+                        </ul>
+                        <a href="simulador_evento.html#inscripciones" target="_blank" class="sim-link-btn">Abrir Inscripciones Standalone ↗</a>
+                    </div>
+                    <div class="slide-visual">
+                        <iframe src="simulador_evento.html#inscripciones"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 12: OPERACIONES (DURANTE LA CARRERA) -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 12 de 20</span>
+                        <h2 class="slide-title">Operaciones de Campo el Día D</h2>
+                        <p class="slide-desc">
+                            Despliegue operativo minuto a minuto en la calzada sur de la Avenida George Washington.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">4:00 A.M. (Montaje):</strong> Cierre vial por DIGESETT e instalación de alfombras RFID de cronometraje.</li>
+                            <li><strong class="highlight-text">5:30 A.M. (Salida):</strong> Largada de 42k y 21k. Oleadas de 10k y 5k a continuación.</li>
+                            <li><strong class="highlight-text">8:00 A.M. (Meta):</strong> Llegada de corredores principales, toma de fotos automatizada y recuperación en Parque Hostos.</li>
+                        </ul>
+                    </div>
+                    <div class="slide-visual" style="padding:20px;">
+                        <img src="images/mapa_logistica.jpg" class="visual-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 13: CRONOMETRAJE RFID -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 13 de 20</span>
+                        <h2 class="slide-title">Dorsal / Pulsera RFID: ¿Cómo funciona?</h2>
+                        <p class="slide-desc">
+                            <strong>Funcionamiento:</strong> El dorsal del corredor tiene pegado al reverso un chip RFID pasivo de banda UHF. Cuando el corredor cruza las antenas electromagnéticas en el suelo, el chip se activa por inducción y envía su código único de dorsal de forma inalámbrica a la nube.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Ventajas:</strong> 99.9% de precisión en toma de tiempos netos, eliminación del desfase del embudo de salida, y detección automática de fraudes si un atleta evita checkpoints.</li>
+                            <li><strong>Ligero y Descartable:</strong> No requiere de baterías ni añade peso al atleta.</li>
+                        </ul>
+                    </div>
+                    <div class="slide-visual" style="padding:20px;">
+                        <img src="images/rfid_chip_band.jpg" class="visual-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 14: SEGURIDAD VIAL Y DRONES -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 14 de 20</span>
+                        <h2 class="slide-title">Drones de Seguridad: ¿Cómo funciona?</h2>
+                        <p class="slide-desc">
+                            <strong>Funcionamiento:</strong> Dos drones autónomos DJI Enterprise vuelan en patrones programados a 40 metros de altura, escaneando el Malecón con cámaras térmicas y de alta resolución en tiempo real.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Ventajas:</strong> Detección inmediata de filtraciones de vehículos al circuito perimetral de carrera, escaneo térmico de corredores colapsados y transmisión aérea en vivo al Centro de Mando.</li>
+                            <li><strong>Canal de Prevención:</strong> Alerta inmediata a los agentes de DIGESETT viales.</li>
+                        </ul>
+                    </div>
+                    <div class="slide-visual" style="padding:20px;">
+                        <img src="images/drones_security.jpg" class="visual-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 15: PLAN MÉDICO Y EMERGENCIAS -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 15 de 20</span>
+                        <h2 class="slide-title">App Móvil y Alerta SOS: ¿Cómo funciona?</h2>
+                        <p class="slide-desc">
+                            <strong>Funcionamiento:</strong> Los atletas usan la App oficial "UNEV Run" conectada al GPS de su celular. Si sufren una emergencia, presionan un botón SOS en pantalla. Esto envía sus coordenadas de ubicación y ficha de salud de forma encriptada a la central médica.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Ventajas:</strong> Reduce el arribo médico de 8 minutos a menos de 2 minutos. Permite despachar a médicos motorizados de la Cruz Roja equipados con DEA de forma directa a la ubicación.</li>
+                            <li><strong>Seguimiento Familiar:</strong> Los familiares pueden seguir la posición satelital del atleta en vivo.</li>
+                        </ul>
+                    </div>
+                    <div class="slide-visual" style="padding:20px;">
+                        <img src="images/app_gps_sos.jpg" class="visual-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 16: SIMULADOR DE APP MÓVIL (CELULAR) -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 16 de 21</span>
+                        <h2 class="slide-title">Simulador de la App Móvil, SOS y Pulsera</h2>
+                        <p class="slide-desc">
+                            Prueba las herramientas integradas en tiempo real: interactúa con el celular de Leandro, cambia de pestañas (Dorsal, GPS, Alerta SOS), realiza un simulacro de lectura de chip RFID, o presiona el botón SOS para despachar auxilio.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Interactividad en Vivo:</strong> El celular responderá a tus clics reproduciendo pitidos acústicos y alertas visuales.</li>
+                            <li><strong class="highlight-text">Conexión con el Servidor:</strong> Cualquier lectura o alerta realizada impacta el panel general de la carrera.</li>
+                        </ul>
+                        <a href="simulador_evento.html#celular" target="_blank" class="sim-link-btn">Abrir Simulador Celular Standalone ↗</a>
+                    </div>
+                    <div class="slide-visual">
+                        <iframe src="simulador_evento.html#celular"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 17: SIMULACIÓN DEL CIRCUITO EN EL MALECÓN -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 17 de 21</span>
+                        <h2 class="slide-title">Simulación del Circuito en Vivo</h2>
+                        <p class="slide-desc">
+                            Visualiza el mapa interactivo del Malecón: observa la animación de los corredores, activa las sirenas de ambulancias, despega los drones y prueba los botones SOS médicos.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Animación en Tiempo Real:</strong> Corredores en movimiento y telemetría RFID en vivo.</li>
+                            <li><strong class="highlight-text">Interacciones Médicas:</strong> Haz clic en el botón SOS de Leandro o Dominga para simular el rescate en menos de 2 minutos.</li>
+                        </ul>
+                        <a href="simulador_evento.html#mapa" target="_blank" class="sim-link-btn">Abrir Mapa Standalone ↗</a>
+                    </div>
+                    <div class="slide-visual">
+                        <iframe src="simulador_evento.html#mapa"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 18: SOSTENIBILIDAD AMBIENTAL -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 18 de 21</span>
+                        <h2 class="slide-title">Sostenibilidad & Puntos Verdes</h2>
+                        <p class="slide-desc">
+                            Compromiso ambiental para reducir la huella de carbono y plásticos en el litoral costero de Santo Domingo.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Vasos Biodegradables:</strong> Uso de cartón y almidón de maíz compostables en puestos de hidratación.</li>
+                            <li><strong class="highlight-text">Reciclaje Activo:</strong> Puntos verdes cada 2.5 km operados por estudiantes UNEV.</li>
+                            <li><strong class="highlight-text">Compensación:</strong> Jornada de reforestación organizada por el club ecológico estudiantil de la UNEV post-carrera.</li>
+                        </ul>
+                    </div>
+                    <div class="slide-visual">
+                        <div class="visual-card" style="text-align:center;">
+                            <h3 style="color:var(--neon-green); margin-bottom:12px;">Objetivo Cero Plástico</h3>
+                            <p style="font-size:13px; color:var(--text-secondary); margin-bottom:20px;">
+                                Procesaremos el 100% de las botellas recicladas del Malecón en alianza con recolectoras locales para su transformación en insumos universitarios.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 19: PLAN FINANCIERO CON EXCEL -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 19 de 21</span>
+                        <h2 class="slide-title">Excel Financiero: ¿Cómo funciona?</h2>
+                        <p class="slide-desc">
+                            <strong>Funcionamiento:</strong> Una hoja de cálculo estructurada en Excel que vincula de forma dinámica los ingresos de inscripciones (UNEV y externos) y patrocinios con los costos de kits, tecnología, y seguridad de carrera.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Ventajas:</strong> Permite calcular de forma automática el <em>Punto de Equilibrio</em> y la rentabilidad del evento. Evita desvíos presupuestarios imprevistos.</li>
+                            <li><strong>Superávit Garantizado:</strong> RD$ 225,000 proyectados con una cuota de 1,200 corredores.</li>
+                        </ul>
+                    </div>
+                    <div class="slide-visual" style="padding:20px;">
+                        <img src="images/distribucion_presupuesto.png" class="visual-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 20: SIMULADOR DE PRESUPUESTO EN EXCEL -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-grid">
+                    <div class="slide-info">
+                        <span class="slide-num">Diapositiva 20 de 21</span>
+                        <h2 class="slide-title">Simulador Financiero en Excel</h2>
+                        <p class="slide-desc">
+                            Ajusta el número de corredores inscritos en el formulario interactivo para observar cómo se recalculan automáticamente el punto de equilibrio y la proyección de superávit neto.
+                        </p>
+                        <ul class="slide-bullets">
+                            <li><strong class="highlight-text">Cálculo de Superávit:</strong> Fórmula automatizada de Ingresos menos Egresos.</li>
+                            <li><strong class="highlight-text">Control en Tiempo Real:</strong> Monitorea la salud financiera del maratón de la UNEV.</li>
+                        </ul>
+                        <a href="simulador_evento.html#excel" target="_blank" class="sim-link-btn">Abrir Excel Standalone ↗</a>
+                    </div>
+                    <div class="slide-visual">
+                        <iframe src="simulador_evento.html#excel"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DIAPOSITIVA 21: CONCLUSIONES Y CIERRE -->
+            <!-- ========================================== -->
+            <div class="slide">
+                <div class="slide-portada">
+                    <span class="slide-num">Diapositiva 21 de 21</span>
+                    <h2 class="portada-title" style="font-size:42px;">Conclusiones, Recomendaciones & Cierre</h2>
+                    <p style="font-size:16px; color:var(--text-secondary); max-width:800px; margin:20px auto; line-height:1.6;">
+                        La aplicación de metodologías ágiles y tecnologías de telemetría deportiva permite a los estudiantes de la UNEV organizar un maratón de clase mundial con el 100% de control sobre los procesos de Antes, Durante y Después de la carrera.
+                    </p>
+                    <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-color); border-radius:12px; padding:20px; text-align:left; max-width:800px; width:100%; margin:20px auto;">
+                        <h4 style="font-size:13px; color:var(--neon-cyan); margin-bottom:8px;">Recomendaciones Académicas</h4>
+                        <ul style="font-size:12px; color:var(--text-secondary); padding-left:15px; display:flex; flex-direction:column; gap:6px;">
+                            <li>Mantener la redundancia de plantas de emergencia en el arco de meta.</li>
+                            <li>Promover el uso del simulador interactivo para la inducción de los 120 voluntarios.</li>
+                            <li>Establecer vínculos tempranos con la DIGESETT y la alcaldía.</li>
+                        </ul>
+                    </div>
+                    <p style="font-size: 14px; font-weight:700; color:var(--neon-green); margin-top:20px;">
+                        ¡Muchas Gracias por su Atención!
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Presentation Navigation Controls -->
+        <div class="presentation-controls">
+            <div id="slide-counter" class="control-info">Diapositiva 1 de 20</div>
+            <div class="control-buttons">
+                <button id="prev-btn" class="control-btn" title="Anterior (Flecha Izquierda)">◀</button>
+                <button id="next-btn" class="control-btn" title="Siguiente (Flecha Derecha / Espacio)">▶</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Import JavaScript Logic -->
+    <script src="presentacion_logica.js"></script>
+</body>
+</html>
